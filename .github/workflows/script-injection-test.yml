@@ -1,5 +1,5 @@
 name: Issues (Script Injection Example)
-on:
+'on':
   issues:
     types:
       - opened
@@ -8,9 +8,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4.1.1
-
-      - run: |
-          issue_title="${{ github.event.issue.title }}"
+      - env: 
+          issue_title: '${{ github.event.issue.title }}'
+        run: |
           if [[ "$issue_title" == *"bug"* ]]; then
             echo "Issue is about a bug!"
           else
