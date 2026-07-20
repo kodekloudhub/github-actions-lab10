@@ -6,6 +6,7 @@ on:
 jobs:
   issues-job:
     runs-on: ubuntu-latest
+    environment: prod
 
 
 
