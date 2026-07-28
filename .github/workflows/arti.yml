@@ -1,0 +1,19 @@
+name: Generate Artifact Example
+
+on:
+  workflow_dispatch: # Allows manual trigger from the Actions tab
+
+jobs:
+  create-and-upload-artifact:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create a sample file
+        run: |
+          echo "Hello from GitHub Actions!" > my-report.txt
+          echo "Generated on: $(date)" >> my-report.txt
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sample-report
+          path: my-report.txt
