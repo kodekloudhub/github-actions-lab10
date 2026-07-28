@@ -1,5 +1,6 @@
 name: Deploy Application
 
+
 on:
   pull_request:
     branches: [ main ]
